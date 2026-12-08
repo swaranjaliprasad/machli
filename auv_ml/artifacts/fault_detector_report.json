@@ -1,0 +1,12 @@
+{
+  "precision": 0.8574181117533719,
+  "recall": 0.7239696312364425,
+  "f1": 0.7850632167009703,
+  "type_accuracy_on_hits": 0.9887640449438202,
+  "false_alarms_per_hour_nominal": 13.827008757105842,
+  "faults_detected_frac": 0.975,
+  "latency_median_s": 1.600000000000069,
+  "latency_p90_s": 5.400000000000139,
+  "n_windows": 19339,
+  "n_fault_runs": 40
+}

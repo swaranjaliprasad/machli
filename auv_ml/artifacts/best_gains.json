@@ -1,0 +1,35 @@
+{
+  "best_gains": {
+    "kz": 73.0691569304385,
+    "kp": 2.6302515265717687,
+    "kd": 0.10900028523461436,
+    "theta_max": 19.959781162500875
+  },
+  "baseline_gains": {
+    "kz": 40.0,
+    "kp": 2.0,
+    "kd": 0.8,
+    "theta_max": 12.0
+  },
+  "train_cost": 3.2490889278636046,
+  "heldout_baseline": {
+    "depth_rmse": 0.2808528310354584,
+    "pitch_rmse": 3.1484497008246297,
+    "sat_rate": 0.0,
+    "effort": 0.6350694606301179,
+    "abort": 0.0,
+    "max_depth": 0.5646239583108893,
+    "cost": 3.0294577414588266
+  },
+  "heldout_best": {
+    "depth_rmse": 0.21580840363369505,
+    "pitch_rmse": 4.755358599877379,
+    "sat_rate": 0.11693223610486203,
+    "effort": 0.6174451766721968,
+    "abort": 0.0,
+    "max_depth": 0.5889851162994741,
+    "cost": 2.6914609562077634
+  },
+  "improved": true,
+  "hard_constraint_violations": 0
+}

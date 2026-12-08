@@ -1,0 +1,10 @@
+{
+  "_comment": "Bounds for Component 3. Order of parameters: kz, kp, kd, theta_max. Hard limits keep every candidate inside what the servos / hull can safely do.",
+  "kz":        [10.0, 120.0],
+  "kp":        [0.5, 6.0],
+  "kd":        [0.0, 3.0],
+  "theta_max": [5.0, 20.0],
+  "weights": {"depth_rmse": 10.0, "pitch_rmse": 0.05, "sat_rate": 2.0, "effort": 0.1,
+              "abort_penalty": 50.0, "overshoot_m": 20.0},
+  "overshoot_limit_m": 0.1
+}

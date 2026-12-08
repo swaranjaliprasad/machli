@@ -1,0 +1,28 @@
+// ---------------------------------------------------------------------------
+// Paste into sketch.ino (inside the existing ~5 Hz logging block of loop()).
+// Replace the variable names on the right with the ones your sketch really uses.
+// One clean CSV line per sample -> parsed by ingestion/serial_logger.py
+//
+//   DATA,<ms>,<state>,<step>,<depth_m>,<target_m>,<pitch_deg>,<pitch_rate_dps>,
+//        <tail_hz>,<tail_amp_deg>,<turn_bias_deg>,<tail_cmd_deg>,<elev_cmd_deg>
+// ---------------------------------------------------------------------------
+const char* stateName(int s) {            // adapt to your enum
+  switch (s) { case 0: return "WAITING"; case 1: return "RUNNING";
+               case 2: return "ABORT";   default: return "DONE"; }
+}
+
+void logTelemetry() {
+  Serial.print("DATA,");
+  Serial.print(millis());            Serial.print(',');
+  Serial.print(stateName(state));    Serial.print(',');   // your state variable
+  Serial.print(stepIndex);           Serial.print(',');   // -1 when not RUNNING
+  Serial.print(depthM, 4);           Serial.print(',');   // smoothed depth (m)
+  Serial.print(targetDepthM, 3);     Serial.print(',');
+  Serial.print(pitchDeg, 3);         Serial.print(',');   // complementary-filter pitch
+  Serial.print(pitchRateDps, 3);     Serial.print(',');   // gyro rate (deg/s)
+  Serial.print(tailHz, 2);           Serial.print(',');   // current step settings
+  Serial.print(tailAmpDeg, 1);       Serial.print(',');
+  Serial.print(turnBiasDeg, 1);      Serial.print(',');
+  Serial.print(tailCmdDeg, 2);       Serial.print(',');   // value passed to writeTail()
+  Serial.println(elevCmdDeg, 2);                          // value passed to writeElev()
+}
